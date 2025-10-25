@@ -19,9 +19,9 @@ export const CONFIG: Config = {
 export const FIXED_TIMESTEP = 1000 / 60; // 60 FPS
 
 export const COLORS = {
-  BACKGROUND: '#87CEEB', // Sky blue
-  GRASS_TOP: '#7CFC00', // Bright green
-  GRASS_SIDE: '#8B4513', // Brown
+  BACKGROUND: '#2C2633', // Dark netherite base
+  GRASS_TOP: '#5A4F65', // Netherite purple-gray (lighter)
+  GRASS_SIDE: '#342F3F', // Netherite dark purple-gray
   DIRT: '#8B7355', // Tan brown
   STONE: '#808080', // Gray
   SNAKE_HEAD: '#228B22', // Forest green

@@ -1,0 +1,128 @@
+{
+  "parallel_mode": true,
+  "total_tasks": 11,
+  "tasks": [
+    {
+      "id": "task-1",
+      "description": "Project setup and configuration",
+      "files": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "playwright.config.ts",
+        ".gitignore"
+      ],
+      "dependencies": [],
+      "estimated_time": "5 minutes"
+    },
+    {
+      "id": "task-2",
+      "description": "Core utilities and types",
+      "files": [
+        "src/types.ts",
+        "src/utils/Vector2.ts",
+        "src/utils/Constants.ts",
+        "src/utils/Logger.ts"
+      ],
+      "dependencies": [],
+      "estimated_time": "8 minutes"
+    },
+    {
+      "id": "task-3",
+      "description": "Core game systems",
+      "files": [
+        "src/core/Grid.ts",
+        "src/core/GameLoop.ts",
+        "src/core/StateMachine.ts"
+      ],
+      "dependencies": ["task-2"],
+      "estimated_time": "10 minutes"
+    },
+    {
+      "id": "task-4",
+      "description": "Input system with 150ms buffer",
+      "files": [
+        "src/systems/InputSystem.ts",
+        "tests/unit/InputSystem.test.ts"
+      ],
+      "dependencies": ["task-2"],
+      "estimated_time": "10 minutes"
+    },
+    {
+      "id": "task-5",
+      "description": "Entity base classes",
+      "files": [
+        "src/entities/Entity.ts",
+        "src/entities/Snake.ts",
+        "src/entities/Food.ts"
+      ],
+      "dependencies": ["task-2"],
+      "estimated_time": "12 minutes"
+    },
+    {
+      "id": "task-6",
+      "description": "Collision system",
+      "files": [
+        "src/systems/CollisionSystem.ts",
+        "tests/unit/CollisionSystem.test.ts"
+      ],
+      "dependencies": ["task-2", "task-5"],
+      "estimated_time": "10 minutes"
+    },
+    {
+      "id": "task-7",
+      "description": "Sprite renderer with Minecraft-style programmatic sprites",
+      "files": [
+        "src/rendering/sprites/BlockSprites.ts",
+        "src/rendering/sprites/SnakeSprites.ts",
+        "src/rendering/sprites/ItemSprites.ts",
+        "src/rendering/SpriteRenderer.ts"
+      ],
+      "dependencies": ["task-2"],
+      "estimated_time": "15 minutes"
+    },
+    {
+      "id": "task-8",
+      "description": "UI renderer and HUD",
+      "files": [
+        "src/rendering/UIRenderer.ts"
+      ],
+      "dependencies": ["task-2"],
+      "estimated_time": "10 minutes"
+    },
+    {
+      "id": "task-9",
+      "description": "Audio system (optional)",
+      "files": [
+        "src/systems/AudioSystem.ts"
+      ],
+      "dependencies": ["task-2"],
+      "estimated_time": "8 minutes"
+    },
+    {
+      "id": "task-10",
+      "description": "Main game controller",
+      "files": [
+        "src/Game.ts",
+        "src/main.ts",
+        "index.html"
+      ],
+      "dependencies": ["task-3", "task-4", "task-5", "task-6", "task-7", "task-8", "task-9"],
+      "estimated_time": "12 minutes"
+    },
+    {
+      "id": "task-11",
+      "description": "Test suite (unit, integration, E2E)",
+      "files": [
+        "tests/unit/Snake.test.ts",
+        "tests/unit/Grid.test.ts",
+        "tests/integration/GameLoop.test.ts",
+        "tests/integration/StateMachine.test.ts",
+        "tests/e2e/game.spec.ts"
+      ],
+      "dependencies": ["task-10"],
+      "estimated_time": "15 minutes"
+    }
+  ]
+}

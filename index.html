@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Snake Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: monospace;
+    }
+
+    #game-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #game-canvas {
+      border: 4px solid #333;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    #info {
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 800px;
+    }
+
+    #info h1 {
+      color: #FFD700;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    #info p {
+      margin: 5px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .warning {
+      background: rgba(255, 165, 0, 0.2);
+      border: 2px solid orange;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      color: #FFA500;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="info">
+      <h1>🎮 Minecraft Snake Game 🐍</h1>
+      <p><strong>Controls:</strong> Arrow Keys or WASD to move • SPACE to start • P to pause • M to mute</p>
+      <p><strong>Goal:</strong> Eat food to grow your snake. Avoid walls and yourself!</p>
+
+      <!-- CORS Warning (Pattern: cors-es6-modules) -->
+      <div class="warning">
+        ⚠️ <strong>Important:</strong> This game must be served via HTTP (npm run dev).
+        Opening index.html directly (file://) will cause CORS errors.
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
